@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGHS 306 스페인어 어휘</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Bebas+Neue&family=Playfair+Display:wght@400;700&display=swap');
+
+  :root {
+    --bg: #fdf9e8;
+    --surface: #fffef5;
+    --surface2: #f7f0c8;
+    --accent: #b5860d;
+    --accent2: #d4a017;
+    --accent3: #e8c44a;
+    --text: #2a2208;
+    --text-dim: #8a7840;
+    --border: #e0d098;
+    --green: #2e7d32;
+    --red: #c62828;
+    --card-bg: #fffef5;
+    --gold: #7a5c00;
+    --el-color: #1565c0;
+    --la-color: #ad1457;
+    --verb-color: #2e7d32;
+    --adj-color: #e65100;
+    --expr-color: #6a1b9a;
+    --adv-color: #00695c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── HEADER ── */
+  header {
+    padding: 18px 24px 14px;
+    display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(90deg, rgba(181,134,13,0.1) 0%, transparent 60%);
+    border-bottom: 1px solid rgba(181,134,13,0.2);
+    flex-wrap: wrap;
+  }
+  .logo-badge {
+    background: var(--accent); color: #fff;
+    font-family: 'Bebas Neue', sans-serif; font-size: 13px;
+    letter-spacing: 1.5px; padding: 4px 10px; border-radius: 4px;
+  }
+  header h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(18px,4vw,26px); letter-spacing: 2px; }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .wrong-badge {
+    background: #fff3cd; border: 1.5px solid #f0b429;
+    color: #7a5c00; font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px; cursor: pointer;
+    transition: all .2s; white-space: nowrap;
+  }
+  .wrong-badge:hover { background: #f0b429; color: #fff; }
+  .wrong-badge.none { opacity: .4; cursor: default; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex; gap: 6px; padding: 14px 24px 0;
+    border-bottom: 2px solid var(--border); overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 8px 18px; border: none; border-bottom: 2px solid transparent;
+    background: transparent; color: var(--text-dim);
+    font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all .2s; white-space: nowrap;
+    margin-bottom: -2px; border-radius: 8px 8px 0 0;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; background: rgba(181,134,13,0.06); }
+  .tab-btn:hover:not(.active) { color: var(--text); background: rgba(0,0,0,0.03); }
+
+  /* ── PANELS ── */
+  .panel { display: none; padding: 20px 24px; }
+  .panel.active { display: block; }
+
+  /* ══════════════════════════════
+     TAB 1 — 암기용 단어표
+  ══════════════════════════════ */
+  .filter-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center;
+  }
+  .filter-label { font-size: 12px; color: var(--text-dim); font-weight: 600; margin-right: 4px; }
+  .chip {
+    padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: transparent; color: var(--text-dim); font-size: 12px;
+    cursor: pointer; transition: all .2s; font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip:hover:not(.active) { border-color: var(--accent); color: var(--text); }
+  .chip.el  { --c: var(--el-color); }
+  .chip.la  { --c: var(--la-color); }
+  .chip.vb  { --c: var(--verb-color); }
+  .chip.adj { --c: var(--adj-color); }
+  .chip.expr{ --c: var(--expr-color); }
+  .chip.el.active, .chip.la.active, .chip.vb.active, .chip.adj.active, .chip.expr.active {
+    background: var(--c); border-color: var(--c);
+  }
+
+  .word-table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .word-table thead { background: var(--surface2); }
+  .word-table th { padding: 10px 14px; font-size: 11px; color: var(--gold); letter-spacing: 1.5px; text-align: left; font-weight: 700; border-bottom: 1px solid var(--border); }
+  .word-table td { padding: 9px 14px; font-size: 13px; border-bottom: 1px solid rgba(0,0,0,0.04); vertical-align: middle; }
+  .word-table tbody tr:hover { background: rgba(181,134,13,0.06); }
+  .word-table tbody tr:last-child td { border-bottom: none; }
+  .word-es { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); }
+  .word-num { color: var(--text-dim); font-size: 11px; width: 32px; }
+
+  /* pos badges */
+  .pos-badge {
+    display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px;
+    border-radius: 10px; letter-spacing: .5px;
+  }
+  .pos-명사-el  { background: #e3f0ff; color: var(--el-color); }
+  .pos-명사-la  { background: #fce4ec; color: var(--la-color); }
+  .pos-명사-both{ background: #f3e8ff; color: #6a1b9a; }
+  .pos-동사     { background: #e8f5e9; color: var(--verb-color); }
+  .pos-형용사   { background: #fff3e0; color: var(--adj-color); }
+  .pos-표현     { background: #ede7f6; color: var(--expr-color); }
+  .pos-부사     { background: #e0f7fa; color: var(--adv-color); }
+  .pos-소유형용사{ background: #fafafa; color: #555; }
+
+  /* gender indicator on es cell */
+  .gender-el::before { content: '♂ '; color: var(--el-color); font-size: 11px; }
+  .gender-la::before { content: '♀ '; color: var(--la-color); font-size: 11px; }
+
+  /* ══════════════════════════════
+     TAB 2/3 — 테스트 공통
+  ══════════════════════════════ */
+  .test-top {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .test-top .settings-label { font-size: 12px; color: var(--text-dim); font-weight: 600; }
+  .mode-btn {
+    padding: 5px 14px; border: 1.5px solid var(--border); background: transparent;
+    color: var(--text-dim); border-radius: 20px; font-size: 12px; cursor: pointer;
+    transition: all .2s; font-family: 'Noto Sans KR', sans-serif; font-weight: 500;
+  }
+  .mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .mode-btn:hover:not(.active) { border-color: var(--accent); color: var(--text); }
+  .divider-v { width: 1px; height: 22px; background: var(--border); }
+
+  /* progress */
+  .prog-wrap { margin-bottom: 14px; }
+  .prog-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-bottom: 5px; }
+  .prog-bg { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width .4s; }
+
+  /* flash card */
+  .card-area { display: flex; justify-content: center; margin-bottom: 18px; }
+  .flash-card {
+    width: 100%; max-width: 540px; min-height: 260px; background: var(--card-bg);
+    border-radius: 20px; border: 1.5px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 36px 28px; position: relative; cursor: pointer; transition: all .2s;
+    box-shadow: 0 2px 16px rgba(181,134,13,0.08);
+  }
+  .flash-card:hover { border-color: var(--accent); box-shadow: 0 4px 24px rgba(181,134,13,0.15); }
+  .fc-num { position: absolute; top: 14px; left: 18px; font-size: 11px; color: var(--text-dim); font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; }
+  .fc-pos { position: absolute; top: 14px; right: 18px; }
+  .fc-question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px,5vw,40px); font-weight: 700; text-align: center;
+    color: var(--gold); letter-spacing: .5px; line-height: 1.3; margin-bottom: 6px;
+  }
+  .fc-answer {
+    font-size: clamp(18px,3.5vw,26px); color: var(--green); text-align: center;
+    font-weight: 700; min-height: 36px; transition: opacity .3s;
+  }
+  .fc-answer.hidden { opacity: 0; }
+  .fc-hint { font-size: 11px; color: var(--text-dim); margin-top: 10px; opacity: .7; }
+
+  /* timer */
+  .timer-row { display: flex; justify-content: center; margin-bottom: 12px; }
+  .timer-circle {
+    width: 48px; height: 48px; border-radius: 50%; border: 2.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--text-dim);
+    transition: all .3s;
+  }
+  .timer-circle.running { border-color: var(--accent2); color: var(--accent2); }
+  .timer-circle.done    { border-color: var(--green); color: var(--green); }
+
+  /* controls */
+  .ctrl-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .ctrl-btn {
+    padding: 9px 24px; border-radius: 10px; border: none;
+    font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all .2s;
+  }
+  .ctrl-btn.primary   { background: var(--accent); color: #fff; }
+  .ctrl-btn.primary:hover { background: var(--gold); }
+  .ctrl-btn.secondary { background: var(--surface2); color: var(--text); border: 1.5px solid var(--border); }
+  .ctrl-btn.secondary:hover { border-color: var(--accent); }
+  .ctrl-btn.ghost     { background: transparent; color: var(--text-dim); border: 1.5px solid var(--border); padding: 9px 16px; }
+  .ctrl-btn.ghost:hover { color: var(--text); border-color: var(--text-dim); }
+  .ctrl-btn:disabled  { opacity: .3; cursor: not-allowed; }
+  .ctrl-btn.wrong-btn { background: #fff3cd; color: var(--gold); border: 1.5px solid #f0b429; }
+  .ctrl-btn.wrong-btn:hover { background: #f0b429; color: #fff; }
+  .ctrl-btn.correct-btn { background: #e8f5e9; color: var(--green); border: 1.5px solid var(--green); }
+  .ctrl-btn.correct-btn:hover { background: var(--green); color: #fff; }
+
+  /* ══════════════════════════════
+     TAB 4 — 하루 루틴
+  ══════════════════════════════ */
+  .routine-header {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff; border-radius: 16px; padding: 20px 24px; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .routine-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; }
+  .routine-header p  { font-size: 13px; opacity: .85; }
+  .routine-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px; margin-bottom: 24px;
+  }
+  .step-card {
+    background: var(--card-bg); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 20px; transition: all .2s;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .step-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--step-color, var(--accent));
+  }
+  .step-card:hover { box-shadow: 0 4px 20px rgba(181,134,13,0.12); border-color: var(--accent); }
+  .step-card.active-step { border-color: var(--accent); box-shadow: 0 4px 20px rgba(181,134,13,0.18); }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 2px; color: var(--text-dim); margin-bottom: 6px; }
+  .step-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .step-desc { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+  .step-count { font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .start-step-btn {
+    margin-top: 14px; width: 100%; padding: 9px; border-radius: 10px; border: none;
+    background: var(--accent); color: #fff; font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px; font-weight: 700; cursor: pointer; transition: all .2s;
+  }
+  .start-step-btn:hover { background: var(--gold); }
+
+  /* group cards (el/la/adj) */
+  .group-section { margin-bottom: 24px; }
+  .group-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 1px;
+    margin-bottom: 12px; padding: 6px 14px; border-radius: 8px;
+    display: inline-block;
+  }
+  .group-el  { background: #e3f0ff; color: var(--el-color); }
+  .group-la  { background: #fce4ec; color: var(--la-color); }
+  .group-adj { background: #fff3e0; color: var(--adj-color); }
+  .group-vb  { background: #e8f5e9; color: var(--verb-color); }
+  .group-ex  { background: #ede7f6; color: var(--expr-color); }
+
+  .group-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+  }
+  .group-word-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; transition: all .2s;
+  }
+  .group-word-card:hover { border-color: var(--accent); }
+  .group-word-es { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .group-word-ko { font-size: 11px; color: var(--text-dim); }
+
+  /* ── wrong list panel ── */
+  .wrong-empty { text-align: center; padding: 40px; color: var(--text-dim); font-size: 14px; }
+  .wrong-list-row {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 8px;
+  }
+  .wrong-list-es { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; flex: 1; }
+  .wrong-list-ko { font-size: 12px; color: var(--text-dim); flex: 1; }
+  .remove-btn { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 16px; padding: 2px 6px; border-radius: 4px; transition: all .2s; }
+  .remove-btn:hover { background: #fce4ec; color: var(--red); }
+
+  /* toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 24px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+    transition: opacity .3s; z-index: 999; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 600px) {
+    header { gap: 8px; }
+    .panel { padding: 14px 16px; }
+    .tabs { padding: 10px 16px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">DGHS 306</div>
+  <h1>스페인어 어휘 — Unidad 1·2·3</h1>
+  <div class="header-right">
+    <div class="wrong-badge none" id="wrongBadge" onclick="showWrongPanel()">⚠️ 틀린 단어 <span id="wrongCount">0</span>개</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('study')">📖 단어장</button>
+  <button class="tab-btn" onclick="switchTab('test')">✏️ 테스트</button>
+  <button class="tab-btn" onclick="switchTab('rtest')">🔁 역테스트</button>
+  <button class="tab-btn" onclick="switchTab('routine')">🔥 하루 루틴</button>
+  <button class="tab-btn" onclick="switchTab('wrong')">⚠️ 틀린 단어</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 1: 암기용
+══════════════════════════════════════════════ -->
+<div id="panel-study" class="panel active">
+  <div class="filter-row">
+    <span class="filter-label">단원</span>
+    <button class="chip active" onclick="setUnitFilter('all',this)">전체</button>
+    <button class="chip" onclick="setUnitFilter(1,this)">Unidad 1</button>
+    <button class="chip" onclick="setUnitFilter(2,this)">Unidad 2</button>
+    <button class="chip" onclick="setUnitFilter(3,this)">Unidad 3</button>
+  </div>
+  <div class="filter-row" style="margin-top:6px">
+    <span class="filter-label">품사</span>
+    <button class="chip active" id="pos-chip-all" onclick="setPosFilter('all',this)">전체</button>
+    <button class="chip el"  id="pos-chip-el"  onclick="setPosFilter('el',this)">♂ el 남성명사</button>
+    <button class="chip la"  id="pos-chip-la"  onclick="setPosFilter('la',this)">♀ la 여성명사</button>
+    <button class="chip vb"  id="pos-chip-vb"  onclick="setPosFilter('동사',this)">동사</button>
+    <button class="chip adj" id="pos-chip-adj" onclick="setPosFilter('형용사',this)">형용사</button>
+    <button class="chip expr" id="pos-chip-expr" onclick="setPosFilter('표현',this)">표현</button>
+    <button class="chip" id="pos-chip-국가"   onclick="setPosFilter('국가',this)">국가명</button>
+    <button class="chip" id="pos-chip-etc"    onclick="setPosFilter('부사',this)">부사/기타</button>
+  </div>
+  <div style="font-size:12px;color:var(--text-dim);margin-bottom:10px" id="studyCount"></div>
+  <table class="word-table" id="studyTable">
+    <thead>
+      <tr>
+        <th class="word-num">#</th>
+        <th>스페인어</th>
+        <th>뜻</th>
+        <th>품사</th>
+        <th style="width:60px;text-align:center">단원</th>
+      </tr>
+    </thead>
+    <tbody id="studyBody"></tbody>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 2: 테스트 (스페인어 → 뜻 빈칸)
+══════════════════════════════════════════════ -->
+<div id="panel-test" class="panel">
+  <div class="test-top">
+    <span class="settings-label">범위</span>
+    <button class="mode-btn active" id="t-range-all"   onclick="setTestRange('all','t')">전체</button>
+    <button class="mode-btn" id="t-range-1"    onclick="setTestRange('1','t')">U1</button>
+    <button class="mode-btn" id="t-range-2"    onclick="setTestRange('2','t')">U2</button>
+    <button class="mode-btn" id="t-range-3"    onclick="setTestRange('3','t')">U3</button>
+    <button class="mode-btn" id="t-range-wrong" onclick="setTestRange('wrong','t')">틀린것만</button>
+    <div class="divider-v"></div>
+    <span class="settings-label">공개</span>
+    <button class="mode-btn active" id="t-delay-3" onclick="setDelay(3,'t')">3초</button>
+    <button class="mode-btn" id="t-delay-5" onclick="setDelay(5,'t')">5초</button>
+    <button class="mode-btn" id="t-delay-0" onclick="setDelay(0,'t')">수동</button>
+    <div class="divider-v"></div>
+    <button class="mode-btn" id="t-shuffle" onclick="toggleShuffle('t')" style="border-color:var(--accent);color:var(--accent)">🔀 셔플</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-info"><span id="t-prog-txt">0 / 0</span><span id="t-prog-pct">0%</span></div>
+    <div class="prog-bg"><div class="prog-fill" id="t-prog-fill" style="width:0%"></div></div>
+  </div>
+  <div class="timer-row"><div class="timer-circle" id="t-timer">—</div></div>
+  <div class="card-area">
+    <div class="flash-card" onclick="reveal('t')">
+      <span class="fc-num" id="t-num">#1</span>
+      <div class="fc-pos" id="t-pos"></div>
+      <div class="fc-question" id="t-q">—</div>
+      <div class="fc-answer hidden" id="t-a">—</div>
+      <div class="fc-hint" id="t-hint">클릭하면 뜻 공개</div>
+    </div>
+  </div>
+  <div class="ctrl-row">
+    <button class="ctrl-btn ghost" id="t-prev" onclick="prev('t')">← 이전</button>
+    <button class="ctrl-btn wrong-btn" id="t-wrong-btn" onclick="markWrong('t')" style="display:none">✗ 틀렸어요</button>
+    <button class="ctrl-btn correct-btn" id="t-ok-btn" onclick="markCorrect('t')" style="display:none">✓ 맞았어요</button>
+    <button class="ctrl-btn secondary" onclick="reveal('t')">정답 보기</button>
+    <button class="ctrl-btn primary" id="t-next" onclick="next('t')">다음 →</button>
+    <button class="ctrl-btn ghost" onclick="restart('t')">↺ 다시</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 3: 역테스트 (뜻 → 스페인어 빈칸)
+══════════════════════════════════════════════ -->
+<div id="panel-rtest" class="panel">
+  <div class="test-top">
+    <span class="settings-label">범위</span>
+    <button class="mode-btn active" id="r-range-all"   onclick="setTestRange('all','r')">전체</button>
+    <button class="mode-btn" id="r-range-1"    onclick="setTestRange('1','r')">U1</button>
+    <button class="mode-btn" id="r-range-2"    onclick="setTestRange('2','r')">U2</button>
+    <button class="mode-btn" id="r-range-3"    onclick="setTestRange('3','r')">U3</button>
+    <button class="mode-btn" id="r-range-wrong" onclick="setTestRange('wrong','r')">틀린것만</button>
+    <div class="divider-v"></div>
+    <span class="settings-label">공개</span>
+    <button class="mode-btn active" id="r-delay-3" onclick="setDelay(3,'r')">3초</button>
+    <button class="mode-btn" id="r-delay-5" onclick="setDelay(5,'r')">5초</button>
+    <button class="mode-btn" id="r-delay-0" onclick="setDelay(0,'r')">수동</button>
+    <div class="divider-v"></div>
+    <button class="mode-btn" id="r-shuffle" onclick="toggleShuffle('r')" style="border-color:var(--accent);color:var(--accent)">🔀 셔플</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-info"><span id="r-prog-txt">0 / 0</span><span id="r-prog-pct">0%</span></div>
+    <div class="prog-bg"><div class="prog-fill" id="r-prog-fill" style="width:0%"></div></div>
+  </div>
+  <div class="timer-row"><div class="timer-circle" id="r-timer">—</div></div>
+  <div class="card-area">
+    <div class="flash-card" onclick="reveal('r')">
+      <span class="fc-num" id="r-num">#1</span>
+      <div class="fc-question" id="r-q" style="font-family:'Noto Sans KR',sans-serif;color:var(--text)">—</div>
+      <div class="fc-answer hidden" id="r-a">—</div>
+      <div class="fc-hint" id="r-hint">클릭하면 스페인어 공개</div>
+    </div>
+  </div>
+  <div class="ctrl-row">
+    <button class="ctrl-btn ghost" id="r-prev" onclick="prev('r')">← 이전</button>
+    <button class="ctrl-btn wrong-btn" id="r-wrong-btn" onclick="markWrong('r')" style="display:none">✗ 틀렸어요</button>
+    <button class="ctrl-btn correct-btn" id="r-ok-btn" onclick="markCorrect('r')" style="display:none">✓ 맞았어요</button>
+    <button class="ctrl-btn secondary" onclick="reveal('r')">정답 보기</button>
+    <button class="ctrl-btn primary" id="r-next" onclick="next('r')">다음 →</button>
+    <button class="ctrl-btn ghost" onclick="restart('r')">↺ 다시</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 4: 하루 루틴
+══════════════════════════════════════════════ -->
+<div id="panel-routine" class="panel">
+  <div class="routine-header">
+    <div>
+      <div style="font-size:11px;letter-spacing:2px;opacity:.7;margin-bottom:4px">DAILY ROUTINE</div>
+      <h2>🔥 하루 암기 루틴</h2>
+      <p>1회차 암기 → 2회차 테스트 → 3회차 틀린것만 반복 &nbsp;|&nbsp; 암기 속도 2~3배 향상</p>
+    </div>
+  </div>
+
+  <div class="routine-steps">
+    <div class="step-card" style="--step-color:#1565c0" id="step1-card">
+      <div class="step-num">STEP 01 · 1회차</div>
+      <div class="step-count">30개</div>
+      <div class="step-title">📖 암기 먼저</div>
+      <div class="step-desc">오늘의 30개 단어를 품사와 함께 봅니다.<br>el/la 성별과 동사 원형에 집중하세요.</div>
+      <button class="start-step-btn" onclick="startRoutineStep(1)">1회차 시작 →</button>
+    </div>
+    <div class="step-card" style="--step-color:var(--accent);" id="step2-card">
+      <div class="step-num">STEP 02 · 2회차</div>
+      <div class="step-count">30개</div>
+      <div class="step-title">✏️ 테스트</div>
+      <div class="step-desc">방금 본 30개를 테스트합니다.<br>틀린 단어는 자동으로 오답 노트에 저장됩니다.</div>
+      <button class="start-step-btn" onclick="startRoutineStep(2)">2회차 시작 →</button>
+    </div>
+    <div class="step-card" style="--step-color:var(--green);" id="step3-card">
+      <div class="step-num">STEP 03 · 3회차</div>
+      <div class="step-count" id="step3-count">?개</div>
+      <div class="step-title">🔁 틀린 것만 반복</div>
+      <div class="step-desc">2회차에서 틀린 단어만 집중 반복합니다.<br>완전히 외울 때까지 반복하세요.</div>
+      <button class="start-step-btn" onclick="startRoutineStep(3)" style="background:var(--green)">3회차 시작 →</button>
+    </div>
+  </div>
+
+  <!-- 묶어서 외우기 섹션 -->
+  <div style="margin-bottom:12px">
+    <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px">📚 묶어서 외우기</div>
+    <div style="font-size:12px;color:var(--text-dim);margin-bottom:16px">성별·품사별로 정리된 단어 그룹 — 패턴 인식으로 기억 효율 향상</div>
+  </div>
+  <div id="groupSection"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TAB 5: 틀린 단어
+══════════════════════════════════════════════ -->
+<div id="panel-wrong" class="panel">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+    <div style="font-size:16px;font-weight:700">⚠️ 틀린 단어 목록</div>
+    <div style="font-size:13px;color:var(--text-dim)">테스트에서 틀린 단어가 자동 저장됩니다</div>
+    <button class="mode-btn" onclick="clearWrongAll()" style="margin-left:auto;border-color:var(--red);color:var(--red)">전체 삭제</button>
+    <button class="ctrl-btn primary" onclick="switchTab('rtest');setTestRange('wrong','r')" style="font-size:12px;padding:6px 14px">틀린것만 역테스트 →</button>
+  </div>
+  <div id="wrongListContent"></div>
+</div>
+
+<!-- toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════
+//  DATA
+// ════════════════════════════════════════════════
+const WORDS = [
+  // ── Unidad 1 (111개) ──
+  ["¿cómo te va?","어떻게 지내?","표현",1],
+  ["¿cómo andas?","어떻게 지내?","표현",1],
+  ["correr","뛰다","동사",1],
+  ["abierto/a","열린, 벌어진, 펼쳐진","형용사",1],
+  ["la costa","해안","명사",1],
+  ["el/la abuelo/a","할아버지/할머니","명사",1],
+  ["la crisis","위기","명사",1],
+  ["el aire","공기","명사",1],
+  ["el cuadro","그림, 액자","명사",1],
+  ["alegre","기쁜","형용사",1],
+  ["la cuchara","숟가락","명사",1],
+  ["el apellido","성","명사",1],
+  ["el cuello","목","명사",1],
+  ["el arroz","쌀","명사",1],
+  ["despierto/a","잠에서 깨어난","형용사",1],
+  ["el arte","예술, 미술","명사",1],
+  ["diciembre","12월","명사",1],
+  ["así así","그저 그렇다, 그럭저럭","표현",1],
+  ["el diente","이빨","명사",1],
+  ["el baño","화장실, 욕조","명사",1],
+  ["la dirección","주소, 방향","명사",1],
+  ["bien","잘","부사",1],
+  ["la distancia","거리","명사",1],
+  ["la blusa","블라우스","명사",1],
+  ["el/la doctor/a","의사, 박사","명사",1],
+  ["el bolso","가방","명사",1],
+  ["el gusto es mío","제가 오히려 기쁩니다","표현",1],
+  ["cansado/a","피곤한","형용사",1],
+  ["encontrarse","만나다, ~에 있다, ~한 상태에 있다","동사",1],
+  ["la capital","수도","명사",1],
+  ["el equipo","팀","명사",1],
+  ["el carro","카트, 자동차","명사",1],
+  ["la esquina","코너, 모퉁이","명사",1],
+  ["el cerdo","돼지","명사",1],
+  ["el/la estudiante","학생","명사",1],
+  ["cerrado/a","닫힌","형용사",1],
+  ["el examen","시험","명사",1],
+  ["la chaqueta","재킷, 상의, 점퍼","명사",1],
+  ["extranjero","외국의","형용사",1],
+  ["la cita","약속","명사",1],
+  ["el/la extranjero/a","외국인","명사",1],
+  ["la ciudad autónoma","자치 도시","명사",1],
+  ["el familiar","친척","명사",1],
+  ["la ciudad histórica","역사적인 도시","명사",1],
+  ["famoso/a","유명한","형용사",1],
+  ["el clima","기후","명사",1],
+  ["la fecha","날짜","명사",1],
+  ["el color","색, 빛깔","명사",1],
+  ["la fiesta","축제, 파티","명사",1],
+  ["como siempre","여느 때처럼, 평소처럼","표현",1],
+  ["la gastronomía","식문화, 조리법","명사",1],
+  ["la comunidad autónoma","자치 단체(공동체)","명사",1],
+  ["el gato","고양이","명사",1],
+  ["contento/a","기쁜, 만족","형용사",1],
+  ["la gente","사람들","명사",1],
+  ["el gimnasio","체육관, 헬스클럽","명사",1],
+  ["el nombre","이름","명사",1],
+  ["la gorra","캡 모자","명사",1],
+  ["el norte","북쪽","명사",1],
+  ["la gripe","유행성 감기, 인플루엔자","명사",1],
+  ["Nos vemos","안녕/잘가요","표현",1],
+  ["la guerra","전쟁","명사",1],
+  ["la obra","작품, 공사","명사",1],
+  ["la guía","가이드","명사",1],
+  ["ocupado/a","바쁜","형용사",1],
+  ["el gusto","기쁨, 맛","명사",1],
+  ["el origen","기원","명사",1],
+  ["Hasta pronto","안녕 / 잘 가요","표현",1],
+  ["Hasta la próxima","안녕 / 잘 가요","표현",1],
+  ["los padres","부모님","명사",1],
+  ["el/la hermano/a","형제, 자매","명사",1],
+  ["el regalo","선물","명사",1],
+  ["hermoso/a","아름다운","형용사",1],
+  ["el reloj","시계","명사",1],
+  ["la historia","역사","명사",1],
+  ["resfriado/a","감기에 걸린","형용사",1],
+  ["la iglesia","성당, 교회","명사",1],
+  ["la ropa","옷","명사",1],
+  ["el/la invitado/a","손님, 초대손님","명사",1],
+  ["el ruido","소음","명사",1],
+  ["la isla","섬","명사",1],
+  ["la salud","건강","명사",1],
+  ["el juego","놀이, 게임","명사",1],
+  ["el tenis","테니스","명사",1],
+  ["limpio/a","깨끗한, 청결한","형용사",1],
+  ["la tienda","가게, 상점","명사",1],
+  ["la lingüística","언어학","명사",1],
+  ["el/la tío/a","이모, 삼촌","명사",1],
+  ["el material","재료","명사",1],
+  ["todo/a","모든, 모두","형용사",1],
+  ["mi","나의","소유형용사",1],
+  ["el tomate","토마토","명사",1],
+  ["el momento","순간","명사",1],
+  ["tu","너의","소유형용사",1],
+  ["mucho gusto","만나서 반갑습니다","표현",1],
+  ["el/la turista","관광객","명사",1],
+  ["el mundo","세계","명사",1],
+  ["últimamente","최근에","부사",1],
+  ["muy","매우","부사",1],
+  ["la ventana","창문","명사",1],
+  ["el nacimiento","출생, 탄생","명사",1],
+  ["la verdad","사실, 진실","명사",1],
+  ["la nacionalidad","국적","명사",1],
+  ["la vergüenza","창피, 부끄러움","명사",1],
+  ["la naturaleza","자연","명사",1],
+  ["el viaje","여행","명사",1],
+  ["el/la niño/a","어린아이","명사",1],
+  ["el viento","바람","명사",1],
+  ["el xilófono","실로폰","명사",1],
+  ["visitar","방문하다","동사",1],
+  ["la voz","목소리","명사",1],
+  // ── Unidad 2 (133개) ──
+  ["el actor / la actriz","배우","명사",2],
+  ["además","게다가","부사",2],
+  ["el aire","공기","명사",2],
+  ["alegre","기쁜","형용사",2],
+  ["alemán/a","독일 사람","형용사",2],
+  ["alto/a","높은, 키 큰","형용사",2],
+  ["el ambiente","공기, 대기, 환경","명사",2],
+  ["el amor","사랑","명사",2],
+  ["andaluz/a","안달루시아 사람","형용사",2],
+  ["azteca","아즈텍 사람","형용사",2],
+  ["barato/a","싼","형용사",2],
+  ["el billete","지폐, 티켓","명사",2],
+  ["la boda","결혼식","명사",2],
+  ["el bolso","가방","명사",2],
+  ["la botella","병","명사",2],
+  ["brasileño/a","브라질 사람","형용사",2],
+  ["budista","불교의, 불교도","형용사",2],
+  ["bueno/a","좋은, 양호한","형용사",2],
+  ["el calcetín","양말","명사",2],
+  ["la calle","거리, 길","명사",2],
+  ["el cáncer","암","명사",2],
+  ["la canción","노래","명사",2],
+  ["el/la cantante","가수","명사",2],
+  ["caro/a","비싼","형용사",2],
+  ["la cebolla","양파","명사",2],
+  ["la chaqueta","자켓","명사",2],
+  ["el/la chico/a","소년, 소녀","명사",2],
+  ["el chocolate","초콜릿","명사",2],
+  ["claro","밝은, 명확한","부사",2],
+  ["el/la cliente/a","손님","명사",2],
+  ["el/la compañero/a de clase","수업동료","명사",2],
+  ["el/la compañero/a de piso","룸메이트","명사",2],
+  ["el concierto","콘서트","명사",2],
+  ["conocido/a","알고 있는","형용사",2],
+  ["el corazón","심장, 마음","명사",2],
+  ["coreano/a","한국사람","형용사",2],
+  ["la costumbre","습관","명사",2],
+  ["la crisis","위기","명사",2],
+  ["de pie","서서","표현",2],
+  ["el/la dentista","치과의사","명사",2],
+  ["el/la dependiente/a","점원","명사",2],
+  ["el deporte","스포츠","명사",2],
+  ["el diploma","증서","명사",2],
+  ["la dirección","주소","명사",2],
+  ["el/la diseñador/a","디자이너","명사",2],
+  ["divertido/a","즐거운","형용사",2],
+  ["dónde","어디","표현",2],
+  ["dulce","단 것, 단맛","형용사",2],
+  ["el escritor / la escritora","작가","명사",2],
+  ["escuchar","듣다","동사",2],
+  ["español(a)","스페인어, 스페인사람","형용사",2],
+  ["el estómago","위","명사",2],
+  ["el/la estudiante","학생","명사",2],
+  ["el examen","시험","명사",2],
+  ["chico/a","작은","형용사",2],
+  ["el/la extranjero/a","외국인","명사",2],
+  ["joven","젊은","형용사",2],
+  ["la lengua","언어","명사",2],
+  ["el león / la leona","사자","명사",2],
+  ["listo/a","똑똑한","형용사",2],
+  ["el lugar","장소","명사",2],
+  ["la luz","빛","명사",2],
+  ["la madre","어머니","명사",2],
+  ["malo/a","나쁜","형용사",2],
+  ["el mensaje","메시지","명사",2],
+  ["el menú","메뉴","명사",2],
+  ["el mes","달","명사",2],
+  ["morir","죽다","동사",2],
+  ["la moto","오토바이","명사",2],
+  ["el móvil","휴대폰","명사",2],
+  ["la mujer","여자","명사",2],
+  ["la nacionalidad","국적","명사",2],
+  ["la nariz","코","명사",2],
+  ["el/la nieto/a","손자","명사",2],
+  ["el nombre","이름","명사",2],
+  ["la noticia","뉴스","명사",2],
+  ["la novela","소설","명사",2],
+  ["el/la novio/a","연인","명사",2],
+  ["la nube","구름","명사",2],
+  ["nuevo/a","새로운","형용사",2],
+  ["la obra","작품","명사",2],
+  ["oficial","공식적인","형용사",2],
+  ["el padre","아버지","명사",2],
+  ["el país","나라","명사",2],
+  ["los pantalones","바지","명사",2],
+  ["el paraguas","우산","명사",2],
+  ["la parte","부분","명사",2],
+  ["el/la peluquero/a","미용사","명사",2],
+  ["pequeño/a","작은","형용사",2],
+  ["el/la periodista","기자","명사",2],
+  ["la piel","피부","명사",2],
+  ["la piña","파인애플","명사",2],
+  ["el piso","아파트, 층","명사",2],
+  ["el plato","접시","명사",2],
+  ["pobre","가난한","형용사",2],
+  ["popular","대중적인","형용사",2],
+  ["el postre","디저트","명사",2],
+  ["preguntar","질문하다","동사",2],
+  ["el/la primo/a","사촌","명사",2],
+  ["el problema","문제","명사",2],
+  ["el reciclaje","재활용","명사",2],
+  ["recordar","기억하다","동사",2],
+  ["la región","지역","명사",2],
+  ["regular","보통으로","부사",2],
+  ["la reina","여왕","명사",2],
+  ["el reloj","시계","명사",2],
+  ["el rey","왕","명사",2],
+  ["rubio/a","금발의","형용사",2],
+  ["la sal","소금","명사",2],
+  ["la salud","건강","명사",2],
+  ["el/la santo/a","성인","명사",2],
+  ["la situación","상황","명사",2],
+  ["el sol","태양","명사",2],
+  ["la sopa","수프","명사",2],
+  ["suficiente","충분한","형용사",2],
+  ["la tarjeta de invitación","초대장","명사",2],
+  ["la taza","잔","명사",2],
+  ["el tema","주제","명사",2],
+  ["el tiempo","시간, 날씨","명사",2],
+  ["el/la tío/a","삼촌","명사",2],
+  ["el trabajo","일","명사",2],
+  ["triste","슬픈","형용사",2],
+  ["el turismo","관광","명사",2],
+  ["el/la turista","관광객","명사",2],
+  ["la universidad","대학교","명사",2],
+  ["útil","유용한","형용사",2],
+  ["valiente","용감한","형용사",2],
+  ["el/la vecino/a","이웃","명사",2],
+  ["la verdad","진실","명사",2],
+  ["la vez","번","명사",2],
+  ["el viaje","여행","명사",2],
+  ["la vida","삶","명사",2],
+  ["el viento","바람","명사",2],
+  // ── Unidad 3 (155개) ──
+  ["¡bienvenido/a!","환영합니다","표현",3],
+  ["acabar","끝내다","동사",3],
+  ["acercar","다가오다","동사",3],
+  ["amable","친절한","형용사",3],
+  ["el/la amigo/a","친구","명사",3],
+  ["aprender","배우다","동사",3],
+  ["Argentina","아르헨티나","국가",3],
+  ["argentino/a","아르헨티나 사람","형용사",3],
+  ["bailar","춤추다","동사",3],
+  ["el banco","은행","명사",3],
+  ["el bar","바","명사",3],
+  ["la bebida","음료","명사",3],
+  ["Bolivia","볼리비아","국가",3],
+  ["boliviano/a","볼리비아 사람","형용사",3],
+  ["bueno/a","좋은","형용사",3],
+  ["caliente","뜨거운","형용사",3],
+  ["el/la camarero/a","웨이터","명사",3],
+  ["Canadá","캐나다","국가",3],
+  ["canadiense","캐나다 사람","형용사",3],
+  ["cantar","노래하다","동사",3],
+  ["la cara","얼굴","명사",3],
+  ["la carne","고기","명사",3],
+  ["Chile","칠레","국가",3],
+  ["chileno/a","칠레 사람","형용사",3],
+  ["la clase","수업","명사",3],
+  ["Colombia","콜롬비아","국가",3],
+  ["colombiano/a","콜롬비아 사람","형용사",3],
+  ["el/la compañero/a","동료","명사",3],
+  ["contento/a","기쁜","형용사",3],
+  ["Costa Rica","코스타리카","국가",3],
+  ["costarricense","코스타리카 사람","형용사",3],
+  ["danés/danesa","덴마크 사람","형용사",3],
+  ["dar la mano","악수하다","표현",3],
+  ["dar un beso","입맞춤","표현",3],
+  ["débil","약한","형용사",3],
+  ["demasiado","너무","부사",3],
+  ["la derecha","오른쪽","명사",3],
+  ["despierto/a","깨어난","형용사",3],
+  ["Dinamarca","덴마크","국가",3],
+  ["dominicano/a","도미니카 사람","형용사",3],
+  ["Ecuador","에콰도르","국가",3],
+  ["ecuatoriano/a","에콰도르 사람","형용사",3],
+  ["empezar","시작하다","동사",3],
+  ["en cambio","반면에","표현",3],
+  ["enfermo/a","아픈","형용사",3],
+  ["entre","사이에","부사",3],
+  ["España","스페인","국가",3],
+  ["español/a","스페인 사람","형용사",3],
+  ["Estados Unidos","미국","국가",3],
+  ["estadounidense","미국 사람","형용사",3],
+  ["estar verde","덜 익은","표현",3],
+  ["la estrella","별","명사",3],
+  ["Europa","유럽","국가",3],
+  ["europeo/a","유럽 사람","형용사",3],
+  ["explicar","설명하다","동사",3],
+  ["familiar","친척","형용사",3],
+  ["la farmacia","약국","명사",3],
+  ["la fiesta","파티","명사",3],
+  ["frío/a","추운","형용사",3],
+  ["el gato","고양이","명사",3],
+  ["Grecia","그리스","국가",3],
+  ["griego/a","그리스 사람","형용사",3],
+  ["Guatemala","과테말라","국가",3],
+  ["guatemalteco/a","과테말라 사람","형용사",3],
+  ["el hambre","배고픔","명사",3],
+  ["el hielo","얼음","명사",3],
+  ["el/la hijo/a","아들/딸","명사",3],
+  ["la historia","역사","명사",3],
+  ["Honduras","온두라스","국가",3],
+  ["hondureño/a","온두라스 사람","형용사",3],
+  ["Inglaterra","영국","국가",3],
+  ["inglés/inglesa","영국사람","형용사",3],
+  ["interesante","흥미로운","형용사",3],
+  ["nuevo/a","새로운","형용사",3],
+  ["la izquierda","왼쪽","명사",3],
+  ["el/la jefe/a","사장","명사",3],
+  ["joven","젊은","형용사",3],
+  ["el labio","입술","명사",3],
+  ["lejos","멀리","부사",3],
+  ["lento/a","느린","형용사",3],
+  ["ligeramente","약간","부사",3],
+  ["listo/a","똑똑한","형용사",3],
+  ["llamarse","~라고 불리다","동사",3],
+  ["lleno/a","가득 찬","형용사",3],
+  ["la madre","어머니","명사",3],
+  ["malo/a","나쁜","형용사",3],
+  ["la manera","방법","명사",3],
+  ["las matemáticas","수학","명사",3],
+  ["el/la médico/a","의사","명사",3],
+  ["la mejilla","볼","명사",3],
+  ["mexicano/a","멕시코 사람","형용사",3],
+  ["México","멕시코","국가",3],
+  ["mira","저것 봐","표현",3],
+  ["moderno/a","현대의","형용사",3],
+  ["nadar","수영하다","동사",3],
+  ["Nicaragua","니카라과","국가",3],
+  ["nicaragüense","니카라과 사람","형용사",3],
+  ["normalmente","보통","부사",3],
+  ["Noruega","노르웨이","국가",3],
+  ["noruego/a","노르웨이 사람","형용사",3],
+  ["la novela","소설","명사",3],
+  ["rico/a","부유한","형용사",3],
+  ["ocupado/a","바쁜","형용사",3],
+  ["la oficina","사무실","명사",3],
+  ["oye","이봐","표현",3],
+  ["el padre","아버지","명사",3],
+  ["Paraguay","파라과이","국가",3],
+  ["paraguayo/a","파라과이 사람","형용사",3],
+  ["pasar","지나가다","동사",3],
+  ["Perú","페루","국가",3],
+  ["peruano/a","페루 사람","형용사",3],
+  ["el piso","아파트","명사",3],
+  ["la playa","해변","명사",3],
+  ["la plaza","광장","명사",3],
+  ["por cierto","그건 그렇고","표현",3],
+  ["por lo general","보통","표현",3],
+  ["por otra parte","한편","표현",3],
+  ["Portugal","포르투갈","국가",3],
+  ["portugués/a","포르투갈 사람","형용사",3],
+  ["preocuparse","걱정하다","동사",3],
+  ["el/la primo/a","사촌","명사",3],
+  ["Puerto Rico","푸에르토리코","국가",3],
+  ["puertorriqueño/a","푸에르토리코 사람","형용사",3],
+  ["quedarse","머물다","동사",3],
+  ["quién","누구","표현",3],
+  ["rápido","빠른","부사",3],
+  ["República Dominicana","도미니카 공화국","국가",3],
+  ["la respuesta","대답","명사",3],
+  ["la reunión","모임","명사",3],
+  ["Rusia","러시아","국가",3],
+  ["ruso/a","러시아 사람","형용사",3],
+  ["la salud","건강","명사",3],
+  ["saludar","인사하다","동사",3],
+  ["salvadoreño/a","살바도르 사람","형용사",3],
+  ["el señor","~씨","명사",3],
+  ["la señorita","아가씨","명사",3],
+  ["sentarse","앉다","동사",3],
+  ["el ser humano","인간","명사",3],
+  ["el sol","태양","명사",3],
+  ["sucio/a","더러운","형용사",3],
+  ["Suecia","스웨덴","국가",3],
+  ["sueco/a","스웨덴 사람","형용사",3],
+  ["también","또한","부사",3],
+  ["tardar","지체하다","동사",3],
+  ["el té","차","명사",3],
+  ["todavía","아직","부사",3],
+  ["tomar","먹다, 마시다","동사",3],
+  ["trabajar","일하다","동사",3],
+  ["trabajar en equipo","팀으로 일하다","표현",3],
+  ["un beso","키스","표현",3],
+  ["Uruguay","우루과이","국가",3],
+  ["uruguayo/a","우루과이 사람","형용사",3],
+  ["el/la vecino/a","이웃","명사",3],
+  ["venezolano/a","베네수엘라 사람","형용사",3],
+  ["Venezuela","베네수엘라","국가",3],
+];
+
+// wrong set (indices)
+let wrongSet = new Set(JSON.parse(localStorage.getItem('dghs-wrong') || '[]'));
+
+// ════════════════════════════════════════════════
+//  HELPERS
+// ════════════════════════════════════════════════
+function saveWrong() {
+  localStorage.setItem('dghs-wrong', JSON.stringify([...wrongSet]));
+  updateWrongBadge();
+}
+function updateWrongBadge() {
+  const n = wrongSet.size;
+  const el = document.getElementById('wrongBadge');
+  document.getElementById('wrongCount').textContent = n;
+  el.className = 'wrong-badge' + (n === 0 ? ' none' : '');
+  document.getElementById('step3-count').textContent = n + '개';
+}
+function showWrongPanel() { if (wrongSet.size > 0) switchTab('wrong'); }
+
+function getPosClass(word, pos) {
+  if (pos === '국가') return 'pos-표현';
+  if (pos === '명사') {
+    if (/^el\/la|^los\/las/.test(word)) return 'pos-명사-both';
+    if (/^el |^los /.test(word)) return 'pos-명사-el';
+    if (/^la |^las /.test(word)) return 'pos-명사-la';
+    return 'pos-명사-el';
+  }
+  return 'pos-' + pos;
+}
+function getPosLabel(pos) { return pos; }
+function getGenderClass(word) {
+  if (/^el\/la|^los\/las/.test(word)) return '';
+  if (/^el |^los /.test(word)) return 'gender-el';
+  if (/^la |^las /.test(word)) return 'gender-la';
+  return '';
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ════════════════════════════════════════════════
+//  TAB SWITCHING
+// ════════════════════════════════════════════════
+const TABS = ['study','test','rtest','routine','wrong'];
+function switchTab(name) {
+  TABS.forEach((t,i) => {
+    document.querySelectorAll('.tab-btn')[i].classList.toggle('active', t === name);
+    document.getElementById('panel-' + t).classList.toggle('active', t === name);
+  });
+  if (name === 'wrong') renderWrongList();
+  if (name === 'routine') renderGroups();
+  if (name === 'test') restart('t');
+  if (name === 'rtest') restart('r');
+}
+
+// ════════════════════════════════════════════════
+//  TAB 1: STUDY TABLE
+// ════════════════════════════════════════════════
+let unitFilter = 'all';
+let posFilter  = 'all';
+
+function setUnitFilter(u, btn) {
+  unitFilter = u;
+  document.querySelectorAll('#panel-study .filter-row:first-child .chip')
+    .forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderStudyTable();
+}
+function setPosFilter(p, btn) {
+  posFilter = p;
+  document.querySelectorAll('#panel-study .filter-row:nth-child(2) .chip')
+    .forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderStudyTable();
+}
+
+const UNIT_BADGE = {
+  1: { label:'U1', bg:'#e3f0ff', color:'#1565c0' },
+  2: { label:'U2', bg:'#fff3e0', color:'#e65100' },
+  3: { label:'U3', bg:'#e8f5e9', color:'#2e7d32' },
+};
+
+function renderStudyTable() {
+  let filtered = WORDS.map((w,i) => ({w, i}));
+
+  // 단원 필터
+  if (unitFilter !== 'all') filtered = filtered.filter(({w}) => w[3] === unitFilter);
+
+  // 품사 필터
+  if (posFilter === 'el') filtered = filtered.filter(({w}) => /^el |^los /.test(w[0]) && !/^el\/la/.test(w[0]));
+  else if (posFilter === 'la') filtered = filtered.filter(({w}) => /^la |^las /.test(w[0]) && !/^el\/la/.test(w[0]));
+  else if (posFilter === '부사') filtered = filtered.filter(({w}) => ['부사','소유형용사'].includes(w[2]));
+  else if (posFilter === '국가') filtered = filtered.filter(({w}) => w[2] === '국가');
+  else if (posFilter !== 'all') filtered = filtered.filter(({w}) => w[2] === posFilter);
+
+  // 알파벳순 정렬
+  filtered.sort((a,b) => {
+    const clean = s => s.replace(/^(el|la|los|las|el\/la|¡|¿)\s*/i,'').toLowerCase();
+    return clean(a.w[0]).localeCompare(clean(b.w[0]), 'es');
+  });
+
+  document.getElementById('studyCount').textContent = `${filtered.length}개 단어`;
+
+  const tbody = document.getElementById('studyBody');
+  tbody.innerHTML = filtered.map(({w}, n) => {
+    const ub = UNIT_BADGE[w[3]];
+    return `<tr>
+      <td class="word-num">${n+1}</td>
+      <td><span class="word-es ${getGenderClass(w[0])}">${w[0]}</span></td>
+      <td style="color:var(--text)">${w[1]}</td>
+      <td><span class="pos-badge ${getPosClass(w[0], w[2])}">${w[2]}</span></td>
+      <td style="text-align:center"><span style="display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;background:${ub.bg};color:${ub.color}">${ub.label}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════
+//  TAB 2/3: FLASH CARD ENGINE
+// ════════════════════════════════════════════════
+const tState = { delay:3, shuffle:true, range:'all', order:[], cursor:0, revealed:false, timerID:null, started:false };
+const rState = { delay:3, shuffle:true, range:'all', order:[], cursor:0, revealed:false, timerID:null, started:false };
+
+function getState(mode) { return mode === 't' ? tState : rState; }
+function getPool(state) {
+  if (state.range === 'wrong') return [...wrongSet];
+  if (state.range && state.range !== 'all' && !isNaN(state.range))
+    return WORDS.map((_,i) => i).filter(i => WORDS[i][3] === Number(state.range));
+  return WORDS.map((_,i) => i);
+}
+
+function restart(mode) {
+  const s = getState(mode);
+  s.started = true;
+  clearTimer(mode);
+  const pool = getPool(s);
+  s.order = s.shuffle ? shuffle([...pool]) : [...pool].sort((a,b)=>a-b);
+  s.cursor = 0; s.revealed = false;
+  showCard(mode);
+}
+
+function showCard(mode) {
+  const s = getState(mode);
+  clearTimer(mode);
+  s.revealed = false;
+
+  if (s.order.length === 0) {
+    setQ(mode, s.range === 'wrong' ? '틀린 단어가 없어요! 🎉' : '—');
+    setA(mode, '', true);
+    setTimerEl(mode, '—', '');
+    return;
+  }
+  if (s.cursor >= s.order.length) { showDone(mode); return; }
+
+  const idx = s.order[s.cursor];
+  const [es, ko, pos] = WORDS[idx];
+
+  if (mode === 't') {
+    setQ(mode, es);
+    document.getElementById('t-q').className = 'fc-question';
+    const posEl = document.getElementById('t-pos');
+    posEl.innerHTML = `<span class="pos-badge ${getPosClass(es,pos)}">${pos}</span>`;
+    setA(mode, ko, true);
+    document.getElementById('t-hint').textContent = s.delay === 0 ? '클릭하면 뜻 공개' : `${s.delay}초 후 자동 공개`;
+  } else {
+    setQ(mode, ko);
+    document.getElementById('r-q').className = 'fc-question';
+    document.getElementById('r-q').style.cssText = "font-family:'Noto Sans KR',sans-serif;color:var(--text);font-size:clamp(22px,4vw,32px)";
+    setA(mode, es, true);
+    document.getElementById('r-hint').textContent = s.delay === 0 ? '클릭하면 스페인어 공개' : `${s.delay}초 후 자동 공개`;
+  }
+
+  document.getElementById(mode+'-num').textContent = '#' + (s.cursor+1);
+  updateProg(mode);
+  hideMarkBtns(mode);
+
+  document.getElementById(mode+'-prev').disabled = s.cursor === 0;
+  document.getElementById(mode+'-next').disabled = false;
+
+  if (s.delay > 0) startTimer(mode, s.delay);
+  else setTimerEl(mode, '—', '');
+}
+
+function reveal(mode) {
+  const s = getState(mode);
+  if (s.revealed) return;
+  s.revealed = true;
+  clearTimer(mode);
+  setA(mode, null, false);
+  setTimerEl(mode, '✓', 'done');
+  showMarkBtns(mode);
+}
+
+function showMarkBtns(mode) {
+  document.getElementById(mode+'-wrong-btn').style.display = '';
+  document.getElementById(mode+'-ok-btn').style.display = '';
+}
+function hideMarkBtns(mode) {
+  document.getElementById(mode+'-wrong-btn').style.display = 'none';
+  document.getElementById(mode+'-ok-btn').style.display = 'none';
+}
+
+function markWrong(mode) {
+  const idx = getState(mode).order[getState(mode).cursor];
+  wrongSet.add(idx); saveWrong();
+  showToast('오답 노트에 저장됐어요 ✗');
+  next(mode);
+}
+function markCorrect(mode) {
+  const idx = getState(mode).order[getState(mode).cursor];
+  wrongSet.delete(idx); saveWrong();
+  next(mode);
+}
+
+function next(mode) {
+  const s = getState(mode);
+  if (s.cursor < s.order.length - 1) { s.cursor++; showCard(mode); }
+  else showDone(mode);
+}
+function prev(mode) {
+  const s = getState(mode);
+  if (s.cursor > 0) { s.cursor--; showCard(mode); }
+}
+function showDone(mode) {
+  clearTimer(mode);
+  setQ(mode, '완료! 🎉');
+  setA(mode, '', true);
+  setTimerEl(mode, '✓', 'done');
+  updateProg(mode, true);
+  hideMarkBtns(mode);
+  if (mode === 't') document.getElementById('t-q').className = 'fc-question';
+}
+
+// timer
+function startTimer(mode, secs) {
+  let left = secs;
+  setTimerEl(mode, left, 'running');
+  const s = getState(mode);
+  s.timerID = setInterval(() => {
+    left--;
+    if (left <= 0) { clearTimer(mode); reveal(mode); }
+    else setTimerEl(mode, left, 'running');
+  }, 1000);
+}
+function clearTimer(mode) {
+  const s = getState(mode);
+  if (s.timerID) { clearInterval(s.timerID); s.timerID = null; }
+}
+function setTimerEl(mode, val, cls) {
+  const el = document.getElementById(mode+'-timer');
+  el.textContent = val;
+  el.className = 'timer-circle' + (cls ? ' '+cls : '');
+}
+
+// helpers
+function setQ(mode, txt) { document.getElementById(mode+'-q').textContent = txt; }
+function setA(mode, txt, hide) {
+  const el = document.getElementById(mode+'-a');
+  if (txt !== null) el.textContent = txt;
+  el.className = 'fc-answer' + (hide ? ' hidden' : '');
+}
+function updateProg(mode, done) {
+  const s = getState(mode);
+  const total = s.order.length;
+  const cur = done ? total : s.cursor + 1;
+  const pct = total ? Math.round(cur/total*100) : 0;
+  document.getElementById(mode+'-prog-txt').textContent = cur + ' / ' + total;
+  document.getElementById(mode+'-prog-pct').textContent = pct + '%';
+  document.getElementById(mode+'-prog-fill').style.width = pct + '%';
+}
+
+// settings
+function setTestRange(range, mode) {
+  const s = getState(mode);
+  s.range = range;
+  ['all','1','2','3','wrong'].forEach(r => {
+    const el = document.getElementById(mode+'-range-'+r);
+    if (el) el.className = 'mode-btn' + (r===range?' active':'');
+  });
+  restart(mode);
+}
+function setDelay(d, mode) {
+  getState(mode).delay = d;
+  [0,3,5].forEach(x => {
+    document.getElementById(mode+'-delay-'+x).className = 'mode-btn' + (x===d?' active':'');
+  });
+  showCard(mode);
+}
+function toggleShuffle(mode) {
+  const s = getState(mode);
+  s.shuffle = !s.shuffle;
+  const btn = document.getElementById(mode+'-shuffle');
+  btn.textContent = s.shuffle ? '🔀 셔플' : '📋 순서';
+  btn.style.cssText = s.shuffle
+    ? 'border-color:var(--accent);color:var(--accent)'
+    : 'border-color:var(--border);color:var(--text-dim)';
+  restart(mode);
+}
+
+// ════════════════════════════════════════════════
+//  WRONG LIST
+// ════════════════════════════════════════════════
+function renderWrongList() {
+  const el = document.getElementById('wrongListContent');
+  if (wrongSet.size === 0) {
+    el.innerHTML = '<div class="wrong-empty">틀린 단어가 없습니다 🎉<br><span style="font-size:12px">테스트에서 틀렸어요 버튼을 누르면 자동 저장됩니다</span></div>';
+    return;
+  }
+  el.innerHTML = [...wrongSet].map(i => {
+    const [es, ko, pos] = WORDS[i];
+    return `<div class="wrong-list-row">
+      <span class="wrong-list-es">${es}</span>
+      <span class="wrong-list-ko">${ko}</span>
+      <span class="pos-badge ${getPosClass(es,pos)}">${pos}</span>
+      <button class="remove-btn" onclick="removeWrong(${i})">✕</button>
+    </div>`;
+  }).join('');
+}
+function removeWrong(idx) {
+  wrongSet.delete(idx); saveWrong(); renderWrongList();
+  showToast('오답 목록에서 제거했어요');
+}
+function clearWrongAll() {
+  wrongSet.clear(); saveWrong(); renderWrongList();
+  showToast('오답 목록을 초기화했어요');
+}
+
+// ════════════════════════════════════════════════
+//  ROUTINE — groups
+// ════════════════════════════════════════════════
+function renderGroups() {
+  const groups = {
+    el:   { label: '♂ el 남성명사', cls: 'group-el',  words: [] },
+    la:   { label: '♀ la 여성명사', cls: 'group-la',  words: [] },
+    adj:  { label: '형용사 (-o/-a 변화)', cls: 'group-adj', words: [] },
+    verb: { label: '동사 (원형)', cls: 'group-vb',  words: [] },
+    expr: { label: '표현 & 인사', cls: 'group-ex',  words: [] },
+    country: { label: '🌍 국가명 (Unidad 3)', cls: 'group-ex', words: [] },
+  };
+  WORDS.forEach(([es,ko,pos]) => {
+    if (pos === '명사') {
+      if (/^el\/la|^los\/las/.test(es)) { groups.el.words.push([es,ko]); groups.la.words.push([es,ko]); }
+      else if (/^el |^los /.test(es)) groups.el.words.push([es,ko]);
+      else if (/^la |^las /.test(es)) groups.la.words.push([es,ko]);
+    } else if (pos === '형용사' || pos === '소유형용사') groups.adj.words.push([es,ko]);
+    else if (pos === '동사') groups.verb.words.push([es,ko]);
+    else if (pos === '표현') groups.expr.words.push([es,ko]);
+    else if (pos === '국가') groups.country.words.push([es,ko]);
+  });
+  // deduplicate
+  ['el','la','adj','verb','expr','country'].forEach(k => {
+    groups[k].words = [...new Map(groups[k].words.map(w=>[w[0],w])).values()];
+  });
+
+  const sec = document.getElementById('groupSection');
+  sec.innerHTML = Object.values(groups).map(g => `
+    <div class="group-section">
+      <span class="group-title ${g.cls}">${g.label} &nbsp;(${g.words.length}개)</span>
+      <div class="group-grid">
+        ${g.words.map(([es,ko]) => `
+          <div class="group-word-card">
+            <div class="group-word-es">${es}</div>
+            <div class="group-word-ko">${ko}</div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// routine step launch
+function startRoutineStep(step) {
+  if (step === 1) {
+    // Step 1: 처음 30개 암기용 보기
+    switchTab('study');
+    studyFilterVal = 'all';
+    document.querySelectorAll('#panel-study .chip').forEach((c,i) => c.classList.toggle('active', i===0));
+    renderStudyTable();
+    showToast('📖 1회차: 처음 30개를 먼저 암기하세요!');
+  } else if (step === 2) {
+    // Step 2: 테스트
+    tState.range = 'all'; tState.shuffle = false;
+    document.getElementById('t-range-all').className = 'mode-btn active';
+    document.getElementById('t-range-wrong').className = 'mode-btn';
+    switchTab('test');
+    restart('t');
+    showToast('✏️ 2회차: 테스트 시작! 틀린것에 ✗ 눌러주세요');
+  } else if (step === 3) {
+    // Step 3: 틀린것만
+    if (wrongSet.size === 0) { showToast('틀린 단어가 없어요! 다 맞았나요? 🎉'); return; }
+    switchTab('rtest');
+    setTestRange('wrong', 'r');
+    showToast('🔁 3회차: 틀린 단어만 집중 반복!');
+  }
+}
+
+// ════════════════════════════════════════════════
+//  KEYBOARD
+// ════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  const active = document.querySelector('.panel.active').id;
+  const mode = active === 'panel-test' ? 't' : active === 'panel-rtest' ? 'r' : null;
+  if (!mode) return;
+  if (e.code === 'Space') { e.preventDefault(); reveal(mode); }
+  if (e.code === 'ArrowRight') next(mode);
+  if (e.code === 'ArrowLeft')  prev(mode);
+  if (e.code === 'KeyX' && getState(mode).revealed) markWrong(mode);
+  if (e.code === 'KeyO' && getState(mode).revealed) markCorrect(mode);
+});
+
+// ════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════
+renderStudyTable();
+updateWrongBadge();
+</script>
+</body>
+</html>
